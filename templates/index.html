@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ config.title }}</title>
+</head>
+<body>
+    <h1>{{ config.title }}</h1>
+    
+    <ul>
+        <!-- 获取 section 下的所有页面 -->
+        {% for page in section.pages %}
+            <li>
+                <a href="{{ page.permalink }}">{{ page.title }}</a>
+                <span>{{ page.date | date(format="%Y-%m-%d") }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
